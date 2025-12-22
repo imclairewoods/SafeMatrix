@@ -12,7 +12,7 @@ type DocumentWorkspaceProps = {
   onUpdated?: () => void;
 };
 
-const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
+// const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
 
 export function DocumentWorkspace({ documentId, onUpdated }: DocumentWorkspaceProps) {
   const { address } = useAccount();
@@ -44,7 +44,7 @@ export function DocumentWorkspace({ documentId, onUpdated }: DocumentWorkspacePr
     functionName: 'getDocument',
     args: documentId ? [BigInt(documentId)] : undefined,
     query: {
-      enabled: Boolean(documentId) && CONTRACT_ADDRESS !== ZERO_ADDRESS,
+      enabled: Boolean(documentId),
     },
   });
 
@@ -54,7 +54,7 @@ export function DocumentWorkspace({ documentId, onUpdated }: DocumentWorkspacePr
     functionName: 'getEditors',
     args: documentId ? [BigInt(documentId)] : undefined,
     query: {
-      enabled: Boolean(documentId) && CONTRACT_ADDRESS !== ZERO_ADDRESS,
+      enabled: Boolean(documentId),
     },
   });
 
@@ -64,7 +64,7 @@ export function DocumentWorkspace({ documentId, onUpdated }: DocumentWorkspacePr
     functionName: 'isEditor',
     args: documentId && address ? [BigInt(documentId), address] : undefined,
     query: {
-      enabled: Boolean(documentId && address) && CONTRACT_ADDRESS !== ZERO_ADDRESS,
+      enabled: Boolean(documentId && address),
     },
   });
 
@@ -218,14 +218,7 @@ export function DocumentWorkspace({ documentId, onUpdated }: DocumentWorkspacePr
     }
   };
 
-  if (CONTRACT_ADDRESS === ZERO_ADDRESS) {
-    return (
-      <section className="sm-section">
-        <h2 className="sm-section-title">Workspace</h2>
-        <p className="sm-muted">Deploy the SafeMatrixDocuments contract to Sepolia and update the address to start.</p>
-      </section>
-    );
-  }
+  
 
   if (!documentId) {
     return (

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAccount } from 'wagmi';
 import { Contract } from 'ethers';
 import { useZamaInstance } from '../hooks/useZamaInstance';
@@ -10,7 +10,7 @@ type DocumentCreatorProps = {
   onCreated?: (id: number) => void;
 };
 
-const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
+// const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
 
 function randomSecret() {
   return Math.floor(10000000 + Math.random() * 90000000);
@@ -35,7 +35,7 @@ export function DocumentCreator({ onCreated }: DocumentCreatorProps) {
     }
   }, [isConnected]);
 
-  const isContractReady = useMemo(() => CONTRACT_ADDRESS !== ZERO_ADDRESS, []);
+  const isContractReady = true;
 
   const handleCreate = async (event: React.FormEvent) => {
     event.preventDefault();

@@ -17,7 +17,7 @@ type DocumentRow = {
   updatedAt: number;
 };
 
-const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
+// const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
 
 export function DocumentList({ selectedId, onSelect, refreshKey }: DocumentListProps) {
   const { address } = useAccount();
@@ -31,7 +31,7 @@ export function DocumentList({ selectedId, onSelect, refreshKey }: DocumentListP
     abi: CONTRACT_ABI,
     functionName: 'listDocuments',
     query: {
-      enabled: CONTRACT_ADDRESS !== ZERO_ADDRESS,
+      enabled: true,
     },
   });
 
@@ -56,7 +56,7 @@ export function DocumentList({ selectedId, onSelect, refreshKey }: DocumentListP
   useEffect(() => {
     let cancelled = false;
     const checkEditors = async () => {
-      if (!documents.length || !address || !publicClient || CONTRACT_ADDRESS === ZERO_ADDRESS) {
+      if (!documents.length || !address || !publicClient ) {
         setAccessMap({});
         return;
       }
@@ -99,13 +99,6 @@ export function DocumentList({ selectedId, onSelect, refreshKey }: DocumentListP
           Refresh
         </button>
       </div>
-
-      {CONTRACT_ADDRESS === ZERO_ADDRESS && (
-        <div className="sm-callout">
-          <p className="sm-eyebrow">Contract address missing</p>
-          <p className="sm-muted">Deploy to Sepolia and update the address in frontend/src/config/contracts.ts.</p>
-        </div>
-      )}
 
       {isLoading && <p className="sm-muted">Loading documents...</p>}
 
